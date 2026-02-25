@@ -6,12 +6,15 @@ import { toast } from "react-hot-toast"
 import { useCookies } from "react-cookie";
 
 const Login = () => {
-  const [,setCookie] = useCookies(['token']);
+  const [,setCookie,] = useCookies(['token']);
   const LoginFn = useMutation({
-    mutationFn: (data: { email: string; password: string }) => instance().post('/auth/login', data),
+    mutationFn: (data: { email: string; password: string }) => instance().post("/auth/login", data),
     onSuccess: (res) => {
       toast.success("Successfully signed!");
-      setCookie('token', res.data.data.tokens.accessToken);
+      setCookie("token", res.data.data.tokens.accessToken)
+    },
+    onError:(err) => {
+      toast.error(err.message)
     }
   })
   const onFinish = (values: { email: string; password: string }) => {

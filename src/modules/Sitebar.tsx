@@ -1,34 +1,38 @@
-import React from 'react';
-import {
-  AppstoreOutlined,
-  ContainerOutlined,
-  DesktopOutlined,
-  MailOutlined,
-  PieChartOutlined,
-} from '@ant-design/icons';
-import { Menu } from 'antd';
-
-const item1 = ['Stacks', 'Groups', 'Teachers', 'Students', 'Rooms'];
+import { AppleOutlined, HomeOutlined, PieChartOutlined, UserAddOutlined, UsergroupAddOutlined, UserOutlined } from "@ant-design/icons";
+import { Menu } from "antd";
+import { Link } from "react-router-dom";
+import { PATH } from "../components";
+import { useContext } from "react";
+import { Context } from "../context/Context";
 
 const items = [
-  { key: '1', icon: <PieChartOutlined />, label: item1[0] },
-  { key: '2', icon: <DesktopOutlined />, label: item1[1] },
-  { key: '3', icon: <ContainerOutlined />, label: item1[2] },
-  { key: '4', icon: <MailOutlined />, label: item1[3] },
-  { key: '5', icon: <AppstoreOutlined />, label: item1[4] },
+    { key: '1', icon: <PieChartOutlined />, label: <Link to={PATH.stacks}>Stacks</Link> },
+    { key: '2', icon: <UsergroupAddOutlined />, label: <Link to={PATH.groups}>Groups</Link> },
+    { key: '3', icon: <UserOutlined />, label: <Link to={PATH.teachers}>Teachers</Link> },
+    { key: '4', icon: <UserAddOutlined />, label: <Link to={PATH.students}>Students</Link> },
+    { key: '5', icon: <HomeOutlined />, label: <Link to={PATH.rooms}>Rooms</Link> },
 ];
 
-const SiteBar: React.FC = () => {
-  return (
-    <Menu
-      style={{ width: '22%', height: '100vh' }}
-      defaultSelectedKeys={['1']}
-      mode="inline"
-      theme="dark"
-      inlineCollapsed={false}
-      items={items}
-    />
-  );
+const SiteBar = () => {
+    const { collapsed } = useContext(Context);
+
+    return (
+        <div className={`${collapsed ? "w-[7.5%]" : "w-[22%]"} duration-300 h-screen bg-[#031529]`}>
+            <div className={`text-white border-b border-white py-3 flex ${collapsed ? "justify-center" : "pl-4"} items-center gap-2`}>
+                <AppleOutlined className="text-[40px]" />
+                {!collapsed && <h1 className="font-bold">Windows</h1>}
+            </div>
+            <Menu
+                className="w-full"
+                defaultSelectedKeys={['1']}
+                defaultOpenKeys={['sub1']}
+                mode="inline"
+                theme="dark"
+                inlineCollapsed={collapsed}
+                items={items}
+            />
+        </div>
+    );
 };
 
 export default SiteBar;

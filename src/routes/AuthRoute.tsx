@@ -1,4 +1,4 @@
-import  PATH  from "../components/Path"
+import { PATH } from "../components"
 import { Login, LoginHome } from "../pages"
 import {Route, Routes} from "react-router-dom"
 const AuthRoute = () => {
